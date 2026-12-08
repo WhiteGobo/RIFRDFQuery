@@ -117,7 +117,7 @@ pub extern "C" fn RIFRDFQ_Graph_from_data(
     let store = match Store::new() {
         Ok(x) => x,
         Err(e) => {
-            eprintln!("brubru {}", e);
+            eprintln!("ERROR RIFRDF_Graph_from_data: {}", e);
             return ptr::null_mut();
         },
     };

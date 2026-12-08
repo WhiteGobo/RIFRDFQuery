@@ -229,7 +229,6 @@ impl MyQuery {
         }
         querystring += "}";
 
-        eprintln!("query: {}", querystring);
         let query = match SparqlParser::new().parse_query(&querystring)
         {
             Ok(q) => q,
@@ -243,7 +242,6 @@ impl MyQuery {
 
         match prepared_query.on_store(&graph).execute() {
             Ok(QueryResults::Boolean(b)) => {
-                eprintln!("result is {}", b);
                 Ok(b)
             }, //result of ASK
             Err(e) => {

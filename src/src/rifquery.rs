@@ -554,7 +554,6 @@ fn find_base_information(
         ret_terms.push(t);
     }
     let mut ret = Vec::new();
-    eprintln!("brubru1");
     for term_type in ret_terms {
         match Formula::retrieve_data_from(query_graph, term_type) {
             Some(x) => ret.push(x),
@@ -562,13 +561,6 @@ fn find_base_information(
                 eprintln!("Graph broken.");
                 return Err(());
             }
-        }
-    }
-    eprintln!("brubru2");
-    {
-        let q = &ret;
-        for x in q.into_iter() {
-            eprintln!("qq {:?}", x);
         }
     }
     Ok(ret)
