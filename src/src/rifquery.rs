@@ -82,7 +82,6 @@ impl Formula {
                 Self::Frame(Frame::retrieve(graph, n, s)?)
             },
             ft::Atom(n) => {
-                eprintln!("asdf2");
                 Self::Atom(Atom::retrieve(graph, n)?)
             },
             ft::Exists(n) => {
